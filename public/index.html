@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TransitSync — Smart Bus Tracking</title>
+  <meta name="description" content="TransitSync: smart campus bus tracking with RFID entry, live GPS, capacity control, ETAs and Student / Driver / Admin dashboards.">
+  <meta name="theme-color" content="#050810">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2322d3ee'/%3E%3Cpath d='M5 7c0-1.4 3.1-2.5 7-2.5s7 1.1 7 2.5v7.8a1.7 1.7 0 0 1-1.7 1.7v1.3a.9.9 0 0 1-.9.9h-.9a.9.9 0 0 1-.9-.9v-1.3H9.4v1.3a.9.9 0 0 1-.9.9h-.9a.9.9 0 0 1-.9-.9v-1.3A1.7 1.7 0 0 1 5 14.8V7Zm1.8.9v4.3H17.2V7.9H6.8Zm.9 6.9a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6Zm8.6 0a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6Z' fill='%23041018'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <noscript><p class="noscript">TransitSync needs JavaScript. Turn it on and reload this page.</p></noscript>
+
+  <!-- ============================== LOGIN ============================== -->
+  <section id="loginView" class="login">
+    <div class="login-hero">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M4 6c0-1.66 3.58-3 8-3s8 1.34 8 3v9a2 2 0 0 1-2 2v1.5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1V18H9v1.5a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V17a2 2 0 0 1-2-2V6Zm2 1v5h12V7H6Zm1 8a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm10 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/></svg>
+        </span>
+        <span class="brand-name">TransitSync</span>
+      </div>
+
+      <p class="eyebrow">SMART BUS TRACKING · RFID + GPS</p>
+      <h1>Know where your bus is.<br><span class="grad">Before you reach the stop.</span></h1>
+      <p class="lede">
+        TransitSync tracks the VIET campus buses on the real <strong>Latur → Ausa → Almala</strong> road route.
+        Students tap an RFID card to board. The system checks the fee, the route and the seat before it says yes.
+      </p>
+
+      <div class="route-strip" aria-label="Route stops">
+        <span class="rs-pill">Latur</span><span class="rs-arrow" aria-hidden="true">→</span>
+        <span class="rs-pill">Khopegaon</span><span class="rs-arrow" aria-hidden="true">→</span>
+        <span class="rs-pill">Chandeshwar</span><span class="rs-arrow" aria-hidden="true">→</span>
+        <span class="rs-pill">Umadga</span><span class="rs-arrow" aria-hidden="true">→</span>
+        <span class="rs-pill">Ausa</span><span class="rs-arrow" aria-hidden="true">→</span>
+        <span class="rs-pill">Fattepur</span><span class="rs-arrow" aria-hidden="true">→</span>
+        <span class="rs-pill rs-end">Almala · VIET</span>
+      </div>
+
+      <div class="hero-facts">
+        <div class="fact"><strong>25.9 km</strong><span>real OSRM road route</span></div>
+        <div class="fact"><strong>7 stops</strong><span>English + मराठी names</span></div>
+        <div class="fact"><strong>3 roles</strong><span>Student · Driver · Admin</span></div>
+      </div>
+
+      <ul class="hero-points">
+        <li><span class="hp-dot"></span><span><strong>RFID entry:</strong> fee, route and capacity checks run before boarding.</span></li>
+        <li><span class="hp-dot"></span><span><strong>Live GPS + ETA:</strong> the bus moves on the map and ETAs update for every stop.</span></li>
+        <li><span class="hp-dot"></span><span><strong>Role dashboards:</strong> students board, drivers broadcast, admins monitor the fleet.</span></li>
+      </ul>
+
+      <p class="hero-tech">Node.js · Express · SQLite · Leaflet + OpenStreetMap · OSRM · RFID simulation</p>
+    </div>
+
+    <div class="login-card">
+      <h2>Sign in</h2>
+      <p class="muted">Use a demo account below, or type your college email.</p>
+
+      <form id="loginForm" novalidate>
+        <label class="field">
+          <span>Email</span>
+          <input id="loginEmail" name="email" type="email" autocomplete="username" placeholder="you@viet.edu" required>
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+        </label>
+        <div id="loginError" class="form-error" role="alert" hidden></div>
+        <button id="loginBtn" type="submit" class="btn btn-primary btn-lg btn-block">Sign in</button>
+      </form>
+
+      <div class="demo-box">
+        <div class="demo-title">Demo accounts — one click to enter</div>
+        <div class="demo-grid">
+          <button type="button" class="demo-account" data-email="student1@viet.edu" data-password="student123">
+            <span class="demo-ico" aria-hidden="true">🎓</span>
+            <span class="demo-text"><strong>Student · fee paid</strong><small>Samarth Kumbhar · CE-2023-014</small></span>
+          </button>
+          <button type="button" class="demo-account" data-email="student3@viet.edu" data-password="student123">
+            <span class="demo-ico" aria-hidden="true">🎓</span>
+            <span class="demo-text"><strong>Student · fee due</strong><small>Rohan Patil · entry will be denied</small></span>
+          </button>
+          <button type="button" class="demo-account" data-email="driver1@viet.edu" data-password="driver123">
+            <span class="demo-ico" aria-hidden="true">🚌</span>
+            <span class="demo-text"><strong>Driver</strong><small>Santosh Patil · VIET Express 1</small></span>
+          </button>
+          <button type="button" class="demo-account" data-email="driver2@viet.edu" data-password="driver123">
+            <span class="demo-ico" aria-hidden="true">🚌</span>
+            <span class="demo-text"><strong>Driver</strong><small>Mahesh Jadhav · VIET Express 2</small></span>
+          </button>
+          <button type="button" class="demo-account" data-email="admin@viet.edu" data-password="admin123">
+            <span class="demo-ico" aria-hidden="true">🛠️</span>
+            <span class="demo-text"><strong>Admin</strong><small>Transport Office · fleet + fees + logs</small></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== APP ============================== -->
+  <div id="appView" hidden>
+    <header class="topbar">
+      <div class="tb-brand">
+        <span class="brand-mark small" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M4 6c0-1.66 3.58-3 8-3s8 1.34 8 3v9a2 2 0 0 1-2 2v1.5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1V18H9v1.5a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V17a2 2 0 0 1-2-2V6Zm2 1v5h12V7H6Zm1 8a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm10 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/></svg>
+        </span>
+        <span class="brand-name">TransitSync</span>
+        <span id="tbRole" class="badge role-student">Student</span>
+      </div>
+      <div class="tb-right">
+        <div id="tbUser" class="tb-user"></div>
+        <button id="logoutBtn" type="button" class="btn btn-ghost btn-sm">Log out</button>
+      </div>
+    </header>
+    <main id="main" class="main"></main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
