@@ -135,9 +135,12 @@ transitsync/
 ├── geo.js            haversine, route projection, point at distance
 ├── route-data.js     Real OSRM route (340 points) + 7 stops (en + mr)
 ├── public/
-│   ├── index.html    Login + app shell
+│   ├── index.html    Login + app shell (loads Leaflet and the client scripts)
 │   ├── styles.css    Dark neon theme, responsive
-│   └── app.js        Role views, Leaflet maps, polling, RFID/GPS actions
+│   ├── app.js        Client core: state, API helper, auth shell, polling, maps
+│   ├── student.js    Student view: ETA card, stop list, RFID tap and tap out
+│   ├── driver.js     Driver view: trip start/end, capacity meter, Device GPS
+│   └── admin.js      Admin view: fleet map, buses, students, fees, scan log
 ├── data/             SQLite DB (created at run time, git-ignored)
 ├── package.json
 └── README.md
